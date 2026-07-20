@@ -9,7 +9,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         Employee employee = new Employee();
-        EmployeeView employeeView = n1ew EmployeeView();
+        EmployeeView employeeView = new EmployeeView();
         EmployeeController controller = new EmployeeController(employee, employeeView);
 
         controller.createEmployee(scanner);
