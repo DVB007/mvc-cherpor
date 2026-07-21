@@ -1,10 +1,9 @@
 package controller;
 
-import dao.EmployeeDao;
-import model.Employee;
+import model.dao.EmployeeDao;
+import model.entities.Employee;
 import view.EmployeeView;
-
-import java.util.Scanner;
+import java.util.List;
 
 public class EmployeeController {
 
@@ -16,23 +15,15 @@ public class EmployeeController {
         this.employeeView = employeeView;
     }
 
-    public void createEmployee(Scanner scanner){
-        System.out.print("Enter employee id : ");
-        long id = Long.parseLong(scanner.nextLine());
-        System.out.print("Enter employee name : ");
-        String name = scanner.nextLine();
-        System.out.print("Enter employee salary : ");
-        Double salary = Double.parseDouble(scanner.nextLine());
+    public void create() {
+        Employee employee = employeeView.displayEmployeeCreate();
 
-        Employee newEmployee = new Employee(id, name, salary);
-        employeeDao.create(newEmployee);
+        employeeDao.create(employee);
     }
 
     public void getAllEmployees() {
-        //show list of dao
-        employeeView.showEmployees(
-                //return as list
-                employeeDao.getAll()
-        );
+        List<Employee> employees = employeeDao.getAll();
+
+        employeeView.showEmployees(employees);
     }
 }

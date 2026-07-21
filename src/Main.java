@@ -1,7 +1,6 @@
 import controller.EmployeeController;
-import dao.EmployeeDao;
-import dao.EmployeeDaoImpl;
-import model.Employee;
+import model.dao.EmployeeDao;
+import model.dao.EmployeeDaoImpl;
 import view.EmployeeView;
 
 import java.util.Scanner;
@@ -14,7 +13,7 @@ public class Main {
         EmployeeView employeeView = new EmployeeView();
         EmployeeController controller = new EmployeeController(employeeDao, employeeView);
 
-        controller.createEmployee(scanner);
+        controller.create();
         controller.getAllEmployees();
     }
 }

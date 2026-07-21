@@ -1,7 +1,7 @@
-package dao;
+package model.dao;
 
 import database.EmployeeDb;
-import model.Employee;
+import model.entities.Employee;
 
 import java.util.List;
 
