@@ -16,4 +16,9 @@ public class EmployeeDaoImpl implements EmployeeDao{
     public List<Employee> getAll() {
         return EmployeeDb.employees;
     }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return EmployeeDb.employees.removeIf(employee -> employee.getId().equals(id));
+    }
 }

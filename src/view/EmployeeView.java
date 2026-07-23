@@ -45,11 +45,17 @@ public class EmployeeView {
         System.out.println(table.render());
     }
 
+    public Long showInput() {
+        System.out.println("Enter id: ");
+        return Long.parseLong(scanner.nextLine());
+    }
+
     public void showMenu() {
         System.out.println("""
                 === [ Employee Management ] ===
                 1. Create
                 2. Show all
+                3. Delete
                 0. Exit
                 """);
     }

@@ -27,6 +27,16 @@ public class EmployeeController {
         employeeView.showEmployees(employees);
     }
 
+    public void delete(){
+        Long id = employeeView.showInput();
+
+        if(employeeDao.deleteById(id)){
+            System.out.println("Delete Successfully");
+        }else {
+            System.out.println("Failed to deleted");
+        }
+    }
+
     public void run(){
         while (true){
             try{
@@ -35,6 +45,7 @@ public class EmployeeController {
                 switch (option){
                     case  1 -> create();
                     case  2 -> getAllEmployees();
+                    case  3 -> delete();
                     case  0 -> {
                         for (char ch : "Exiting...".toCharArray()){
                             Thread.sleep(200);
