@@ -44,4 +44,19 @@ public class EmployeeView {
         });
         System.out.println(table.render());
     }
+
+    public void showMenu() {
+        System.out.println("""
+                === [ Employee Management ] ===
+                1. Create
+                2. Show all
+                0. Exit
+                """);
+    }
+
+    public int getOption() throws InterruptedException {
+        showMenu();
+        System.out.println("Enter an option: ");
+        return Integer.parseInt(scanner.nextLine());
+    }
 }
