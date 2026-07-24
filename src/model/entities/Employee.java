@@ -12,8 +12,10 @@ import java.util.Random;
 @AllArgsConstructor
 @ToString
 @Builder
+//need to store database in this object Employee
 public class Employee {
 
+    //like column in database
     private Long id;
     private String fullName;
     private Double salary;
