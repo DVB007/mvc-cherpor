@@ -1,18 +1,26 @@
 import controller.EmployeeController;
+import database.EmployeeDb;
+import mapper.EmployeeMapper;
 import model.dao.EmployeeDao;
 import model.dao.EmployeeDaoImpl;
+import model.service.EmployeeService;
+import model.service.EmployeeServiceImpl;
 import view.EmployeeView;
-
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        EmployeeDao employeeDao = new EmployeeDaoImpl();
-        EmployeeView employeeView = new EmployeeView();
-        EmployeeController controller = new EmployeeController(employeeDao, employeeView);
+        EmployeeDb db = new EmployeeDb();
+        EmployeeDao dao = new EmployeeDaoImpl(db);//depend on database
+
+        EmployeeMapper mapper = new EmployeeMapper();
+
+        EmployeeService service = new EmployeeServiceImpl(dao, mapper);
+        EmployeeView view = new EmployeeView();
+
+        EmployeeController controller = new EmployeeController(view, service);
 
         controller.run();
+
     }
 }

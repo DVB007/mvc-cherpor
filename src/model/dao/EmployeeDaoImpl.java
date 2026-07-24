@@ -7,18 +7,22 @@ import java.util.List;
 
 public class EmployeeDaoImpl implements EmployeeDao{
 
+    private final EmployeeDb employeeDb;
+
+    public EmployeeDaoImpl(EmployeeDb employeeDb){
+        this.employeeDb = employeeDb;
+    }
+
     @Override
-    public void create(Employee employee) {
-        EmployeeDb.employees.add(employee);
+    //save to ArrayList
+    public Employee save(Employee employee) {
+        employeeDb.getEmployeeList().add(employee);
+        return employee;
     }
 
     @Override
     public List<Employee> getAll() {
-        return EmployeeDb.employees;
-    }
-
-    @Override
-    public boolean deleteById(Long id) {
-        return EmployeeDb.employees.removeIf(employee -> employee.getId().equals(id));
+        //return ArrayList
+        return employeeDb.getEmployeeList();
     }
 }

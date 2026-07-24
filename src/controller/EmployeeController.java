@@ -1,61 +1,52 @@
 package controller;
 
-import model.dao.EmployeeDao;
-import model.entities.Employee;
+import dto.EmployeeCreateDto;
+import dto.EmployeeResponse;
+import model.service.EmployeeService;
 import view.EmployeeView;
+
 import java.util.List;
 
 public class EmployeeController {
 
-    private final EmployeeDao employeeDao;
-    private final EmployeeView employeeView;
+    private final EmployeeView view;
+    private final EmployeeService service;
 
-    public EmployeeController(EmployeeDao employeeDao, EmployeeView employeeView){
-        this.employeeDao = employeeDao;
-        this.employeeView = employeeView;
+    public EmployeeController(EmployeeView view, EmployeeService service){
+        this.view = view;
+        this.service = service;
     }
 
-    public void create() {
-        Employee employee = employeeView.displayEmployeeCreate();
+    public void create(){
 
-        employeeDao.create(employee);
+        EmployeeCreateDto createDto = view.displayCreateRequest();
+
+        EmployeeResponse response = service.createEmployee(createDto);
+
+        view.displaySingleEmployee(response);
+
     }
 
-    public void getAllEmployees() {
-        List<Employee> employees = employeeDao.getAll();
+    public void displayEmployees(){
+        List<EmployeeResponse> employeelist = service.getAllEmployee();
 
-        employeeView.showEmployees(employees);
-    }
-
-    public void delete(){
-        Long id = employeeView.showInput();
-
-        if(employeeDao.deleteById(id)){
-            System.out.println("Delete Successfully");
-        }else {
-            System.out.println("Failed to deleted");
-        }
+        view.displayEmployeeTable(employeelist);
     }
 
     public void run(){
         while (true){
-            try{
-                int option = employeeView.getOption();
+            int option = view.showMenuAndGetOption();
 
-                switch (option){
-                    case  1 -> create();
-                    case  2 -> getAllEmployees();
-                    case  3 -> delete();
-                    case  0 -> {
-                        for (char ch : "Exiting...".toCharArray()){
-                            Thread.sleep(200);
-                            System.out.print(ch);
-                        }
-                    }
+            switch (option){
+                case 1 -> create();
+                case 2 -> displayEmployees();
+                case 0 -> {
+                    System.out.println("Exiting...");
+                    System.exit(0);
                 }
-            }catch (InterruptedException e){
-                System.out.println(e.getMessage());
             }
         }
     }
+
+
 }

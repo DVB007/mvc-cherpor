@@ -6,8 +6,8 @@ import java.util.List;
 
 public interface EmployeeDao {
 
-    void create(Employee employee);
+    Employee save(Employee employee);
+
     List<Employee> getAll();
 
-    boolean deleteById(Long id);
 }

@@ -1,12 +1,17 @@
 package dto;
 
+import lombok.Builder;
+
 import java.time.LocalDate;
 
-public record EmployeeCreateRequest (
+@Builder
+public record EmployeeCreateDto(
 
-        String name,
+        String fullName,
+
         Double salary,
-        LocalDate hireDate
-){
 
+        LocalDate hireDate
+
+) {
 }

@@ -8,22 +8,25 @@ import java.util.List;
 
 public class EmployeeDb {
 
-    public static List<Employee> employees = new ArrayList<>(){{
-        add(new Employee(
-                "Ousa Messi",
-                3000.00,
-                LocalDate.of(2026,1,31)
-        ));
-        add(new Employee(
-                "Phillip Messi02",
-                3000.00,
-                LocalDate.of(2025,12,15)
-        ));
-        add(new Employee(
-                "kokoma",
-                2700.00,
-                LocalDate.now()
-        ));
+    private final List<Employee> employeeList;
 
-    }};
+    public EmployeeDb(){
+        employeeList = new ArrayList<>(){
+            {
+                add(new Employee(
+                        "Reach Naldo", 2000.00, LocalDate.now()
+                ));
+                add(new Employee(
+                        "Chorvorn", 3000.55, LocalDate.now().minusDays(7)
+                ));
+                add(new Employee(
+                        "Sothea", 5500.00, LocalDate.now().minusMonths(2)
+                ));
+            }
+        };
+    }
+
+    public List<Employee> getEmployeeList() {
+        return employeeList;
+    }
 }

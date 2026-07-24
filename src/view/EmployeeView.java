@@ -1,68 +1,90 @@
 package view;
 
-import model.entities.Employee;
+import dto.EmployeeCreateDto;
+import dto.EmployeeResponse;
 import org.nocrala.tools.texttablefmt.BorderStyle;
+import org.nocrala.tools.texttablefmt.CellStyle;
 import org.nocrala.tools.texttablefmt.Table;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
 public class EmployeeView {
 
+    //static is object of class use tp easy to use
+    //final for use in this class no another object to override this object(scanner)
     private final static Scanner scanner = new Scanner(System.in);
 
-    public Employee displayEmployeeCreate() {
-        System.out.print("[+] Enter Employee Name : ");
-        String name = scanner.nextLine();
-        System.out.print("[+] Enter Employee Salary : ");
+    public EmployeeCreateDto displayCreateRequest(){
+
+        System.out.print("[+] Enter Full Name: ");
+        String fullName = scanner.nextLine();
+
+        System.out.print("[+] Enter Salary: ");
         Double salary = Double.parseDouble(scanner.nextLine());
-        System.out.print("[+] Enter Hire Date(Format: 2000-4-20 : ");
+
+        System.out.print("[+] Enter Hire Date(format yyyy-mm-dd): ");
         String hireDateStr = scanner.nextLine();
-        String[] parts = hireDateStr.split("-");
+        String[] parts  = hireDateStr.split("-");
         int year = Integer.parseInt(parts[0]);
         int month = Integer.parseInt(parts[1]);
         int day = Integer.parseInt(parts[2]);
-        LocalDate hireDate = LocalDate.of(year,month,day);
+        LocalDate hireDate = LocalDate.of(year, month, day);
 
-        return new Employee(name, salary, hireDate);
+        return  new EmployeeCreateDto(fullName, salary, hireDate);
+
     }
 
-    public void showEmployees(List<Employee> employees){
+    public void displaySingleEmployee(EmployeeResponse response){
         Table table = new Table(
                 4, BorderStyle.CLASSIC
         );
+        table.addCell(
+                "Employee Information",
+                new CellStyle(CellStyle.HorizontalAlign.center),
+                4
+        );
         table.addCell(" ID ");
-        table.addCell(" Name ");
+        table.addCell(response.id().toString(),3);
+        table.addCell(" Full Name ");
+        table.addCell(response.fullName(),3);
         table.addCell(" Salary ");
+        table.addCell(response.salary().toString(),3);
         table.addCell(" Hire Date ");
+        table.addCell(response.hireDate().toString(),3);
 
-        employees.forEach( employee -> {
-            table.addCell(employee.getId().toString());
-            table.addCell(employee.getName());
-            table.addCell(employee.getSalary().toString());
-            table.addCell(employee.getHireDate().toString());
-        });
         System.out.println(table.render());
     }
 
-    public Long showInput() {
-        System.out.println("Enter id: ");
-        return Long.parseLong(scanner.nextLine());
-    }
-
-    public void showMenu() {
+    public int showMenuAndGetOption(){
         System.out.println("""
-                === [ Employee Management ] ===
-                1. Create
-                2. Show all
-                3. Delete
+                1. Create Employee
+                2. Get All
                 0. Exit
                 """);
-    }
+        System.out.println("Choose and option: ");
 
-    public int getOption() throws InterruptedException {
-        showMenu();
-        System.out.println("Enter an option: ");
         return Integer.parseInt(scanner.nextLine());
     }
+
+    public void displayEmployeeTable(List<EmployeeResponse> responses){
+        Table table = new Table(4,BorderStyle.CLASSIC);
+
+        String[] columns = {"ID","Full Name","Salary", "Hire Date"};
+        for (String column: columns){
+            table.addCell((column));
+        }
+
+        responses.forEach(employee -> {
+            table.addCell(employee.id().toString());
+            table.addCell(employee.fullName());
+            table.addCell(employee.salary().toString());
+            table.addCell(employee.hireDate().toString());
+        });
+
+        System.out.println(table.render());
+
+    }
+
 }
